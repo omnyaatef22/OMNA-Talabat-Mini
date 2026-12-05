@@ -330,12 +330,11 @@ const T={
   hero:"background:#FFFFFF",
   motif:'<svg viewBox="0 0 400 260"><g fill="#12A386"><rect x="210" y="40" rx="22" width="170" height="54" opacity=".14"/><rect x="170" y="110" rx="22" width="190" height="54" opacity=".24"/><rect x="230" y="180" rx="22" width="150" height="54" opacity=".14"/></g><g fill="#12A386"><circle cx="250" cy="67" r="5"/><circle cx="268" cy="67" r="5"/><circle cx="286" cy="67" r="5"/></g></svg>',
   extra:".panel{border-radius:26px}.btn{border-radius:999px}.phero h1{font-weight:900}"},
- "talabat-mini":{fonts:"Rubik:wght@400;500;600;700;800;900",display:"Rubik",body:"Rubik",
-  c:{bg:"#FFF6EE",surface:"#FFFFFF","surface-2":"#FFE9D8",ink:"#2A1208",muted:"#7A5444",line:"#F3D7C2",accent:"#E0532F","accent-ink":"#FFFFFF","accent-soft":"#FFE1D3",p:"#E0532F",sun:"#FFB000"},
-  hero:"background:#E0532F;color:#FFF7F0",
-  heroInk:"#FFF7F0",
-  motif:'<svg viewBox="0 0 400 300"><g transform="rotate(5 260 150)"><path d="M150 20 h220 v250 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 z" fill="#FFF7F0"/><g font-family="monospace" font-size="13" fill="#2A1208"><text x="168" y="54" font-weight="700">ORDER #T-2041</text><text x="168" y="86">2 × Shawarma</text><text x="320" y="86">170</text><text x="168" y="110">1 × Pepsi</text><text x="330" y="110">25</text><text x="168" y="134">Delivery · Nasr City</text><text x="330" y="134">20</text><line x1="168" y1="150" x2="352" y2="150" stroke="#2A1208" stroke-dasharray="4 4"/><text x="168" y="174" font-weight="700">TOTAL</text><text x="318" y="174" font-weight="700">215</text><text x="168" y="214" fill="#E0532F" font-weight="700">✓ SENT TO KITCHEN</text></g></g></svg>',
-  extra:".phero .wrap>div:first-child .eyebrow,.phero .lede,.phero .by,.phero .stats span{color:#FFE3D4!important}.phero h1 span{color:#FFD2BC!important}.phero .pill{background:rgba(255,255,255,.18);color:#FFF7F0}.phero .how{color:var(--ink)}.phero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.02em}.panel{border-radius:10px}"},
+ "talabat-mini":{fonts:"Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700",display:"Anton",body:"Archivo",mono:"Space Mono",
+  c:{bg:"#FFF6E9",surface:"#FFFFFF","surface-2":"#FFE9CC",ink:"#1A0E08",muted:"#6B5446",line:"#EED9BE",accent:"#FF4B1F","accent-ink":"#FFFFFF","accent-soft":"#FFE0D2",p:"#FF4B1F",sun:"#FFC53D"},
+  hero:"background:#FF4B1F",
+  motif:'',
+  extra:".omotif{display:none!important}.panel{border-radius:6px;border:2px solid #1A0E08;box-shadow:5px 5px 0 #1A0E08}.btn{border-radius:6px;border:2px solid #1A0E08;box-shadow:3px 3px 0 #1A0E08}.btn.ghost{background:#fff}h1,h2,h3{letter-spacing:0;font-weight:400}"},
  "bayt-leads":{fonts:"DM+Serif+Display&family=Manrope:wght@400;500;600;700",display:"DM Serif Display",body:"Manrope",
   c:{bg:"#F4F1EC",surface:"#FFFFFF","surface-2":"#EAE4DA",ink:"#1B1A17",muted:"#6B655B",line:"#DDD5C7",accent:"#9A6B22","accent-ink":"#FFFFFF","accent-soft":"#F1E5CF",p:"#9A6B22",sun:"#C9A25A"},
   hero:"background:#1B1A17;background-image:linear-gradient(rgba(201,162,90,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,90,.10) 1px,transparent 1px);background-size:40px 40px",
@@ -718,5 +717,153 @@ function mount(){ const hero=document.querySelector(".phero"); if(!hero||documen
 new MutationObserver(mount).observe(document.getElementById("app")||document.body,{childList:true,subtree:true}); mount();
 })();
 </script>
+<!-- omna-layer:start -->
+<script>
+/* Talabat Mini · Restaurant Orders — bespoke "street kitchen" identity. */
+(function(){
+if(typeof MODE==="undefined"||MODE!=="talabat-mini") return;
+const CSS=`
+.phero.tk{background:#FF4B1F;border-bottom:4px solid #1A0E08;isolation:isolate;color:#1A0E08}
+.phero.tk .wrap{display:block;padding-block:0}
+.tk .stripes{position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(-45deg,#1A0E08 0 2px,transparent 2px 22px);pointer-events:none}
+.tk .tkt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;padding-top:44px}
+.tk .tag{display:inline-block;padding:6px 12px;background:#1A0E08;color:#FFC53D;font:700 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+.tk h1{margin-top:16px;font:400 clamp(4rem,11vw,9.5rem)/.86 var(--f-display);text-transform:uppercase;color:#FFF6E9;text-shadow:6px 6px 0 #1A0E08;letter-spacing:.005em}
+.tk h1 span{display:block;color:#FFC53D}
+.tk .sub{margin-top:20px;max-width:46ch;font-size:1.12rem;font-weight:600;color:#2A1208}
+.tk .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.tk .cta a{padding:14px 22px;font:800 1rem/1 var(--f-body);text-decoration:none;border:3px solid #1A0E08;box-shadow:5px 5px 0 #1A0E08;transition:transform .15s,box-shadow .15s;text-transform:uppercase;letter-spacing:.02em}
+.tk .cta a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1A0E08}
+.tk .cta .main{background:#FFC53D;color:#1A0E08}.tk .cta .alt{background:#FFF6E9;color:#1A0E08}
+.tk .parse{position:relative}
+.tk .say{position:relative;padding:18px 20px;border:3px solid #1A0E08;border-radius:24px 24px 24px 4px;background:#FFF6E9;font:800 1.25rem/1.3 var(--f-body);box-shadow:6px 6px 0 #1A0E08;transform:rotate(-2deg)}
+.tk .say small{display:block;margin-bottom:6px;font:700 .7rem/1 var(--f-mono);letter-spacing:.1em;color:#FF4B1F;text-transform:uppercase}
+.tk .say .cur{display:inline-block;width:3px;height:1.1em;background:#FF4B1F;vertical-align:-3px;animation:tkBlink 1s steps(2) infinite}
+@keyframes tkBlink{50%{opacity:0}}
+.tk .ai{display:flex;align-items:center;gap:10px;margin:16px 0 14px 30px;font:700 .8rem/1 var(--f-mono);color:#FFF6E9;text-transform:uppercase;letter-spacing:.08em}
+.tk .ai i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1A0E08;color:#FFC53D;font-style:normal;animation:tkSpin 3s linear infinite}
+@keyframes tkSpin{to{transform:rotate(360deg)}}
+.tk .rcpt{position:relative;margin-left:auto;width:min(330px,100%);padding:18px 20px 22px;background:#FFFDF8;font:400 .86rem/1.6 var(--f-mono);color:#1A0E08;box-shadow:6px 6px 0 rgba(26,14,8,.85);transform:rotate(1.5deg)}
+.tk .rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 7px 0,transparent 6px,#FFFDF8 6.5px) 0 0/14px 10px repeat-x}
+.tk .rcpt h4{margin:0 0 8px;font:700 .95rem/1 var(--f-mono);text-align:center;letter-spacing:.1em}
+.tk .rcpt .ln{display:flex;justify-content:space-between;gap:10px;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.tk .rcpt .ln.on{opacity:1;transform:none}
+.tk .rcpt hr{border:0;border-top:2px dashed #1A0E08;margin:8px 0}
+.tk .rcpt .tot{font-weight:700;font-size:1rem}
+.tk .rcpt .stamp{position:absolute;right:14px;bottom:24px;padding:4px 10px;border:3px solid #1F8A4C;color:#1F8A4C;font:700 .9rem/1 var(--f-mono);transform:rotate(-12deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.tk .rcpt .stamp.on{opacity:.9;transform:rotate(-12deg) scale(1)}
+.tk .railw{margin-top:54px;padding:0 0 46px;position:relative}
+.tk .railw h3{font:400 1.6rem/1 var(--f-display);text-transform:uppercase;color:#FFF6E9;margin-bottom:12px;letter-spacing:.02em}
+.tk .railw h3 em{font-style:normal;color:#FFC53D}
+.tk .rail{position:relative;height:14px;border-radius:7px;background:linear-gradient(180deg,#E9E2DA,#9C948C);border:2px solid #1A0E08}
+.tk .tix{display:flex;gap:18px;overflow:hidden;padding:0 6px;min-height:250px}
+.tk .tix .t{flex:none;width:210px;margin-top:-2px;transform-origin:50% 0;animation:tkSway 4s ease-in-out infinite;transition:opacity .5s,transform .5s,margin .5s}
+.tk .tix .t:nth-child(2){animation-delay:-1s}.tk .tix .t:nth-child(3){animation-delay:-2s}.tk .tix .t:nth-child(4){animation-delay:-3s}
+.tk .tix .t.out{opacity:0;transform:translateY(60px) rotate(8deg)}
+.tk .tix .t.new{animation:tkDrop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tkSway{50%{transform:rotate(1.6deg)}}
+@keyframes tkDrop{from{transform:translateY(-120px) rotate(-6deg);opacity:0}}
+.tk .clip{width:46px;height:18px;margin:0 auto;background:#1A0E08;border-radius:0 0 6px 6px}
+.tk .paper{position:relative;padding:12px 14px 16px;background:#FFFDF8;font:400 .8rem/1.5 var(--f-mono);color:#1A0E08;box-shadow:4px 4px 0 rgba(26,14,8,.8)}
+.tk .paper::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 6px 0,transparent 5px,#FFFDF8 5.5px) 0 0/12px 8px repeat-x}
+.tk .paper b{display:flex;justify-content:space-between;font-size:.86rem}
+.tk .paper .z{color:#6B5446}
+.tk .paper .st{display:inline-block;margin-top:8px;padding:3px 8px;font-weight:700;font-size:.72rem;letter-spacing:.06em;border:2px solid currentColor}
+.tk .st.new{color:#FF4B1F}.tk .st.cook{color:#C77700}.tk .st.road{color:#2F6FD6}.tk .st.done{color:#1F8A4C}
+.tk .floorbg{background:#FFF6E9;border-top:4px solid #1A0E08}.tk .floor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:56px 0 64px}
+.tk .board{padding:28px 30px;border-radius:10px;background:#21302A;color:#F4EFE6;border:10px solid #6B4A2E;box-shadow:inset 0 0 40px rgba(0,0,0,.4),6px 6px 0 #1A0E08}
+.tk .board h3{font:400 2.2rem/1 var(--f-display);text-transform:uppercase;color:#FFC53D;letter-spacing:.03em}
+.tk .board ul{list-style:none;margin:18px 0 0;padding:0;font:400 1.05rem/1.9 var(--f-mono)}
+.tk .board li{display:flex;align-items:baseline;gap:8px;text-transform:capitalize}
+.tk .board li::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(244,239,230,.35)}
+.tk .board li b{order:3;color:#FFC53D}
+.tk .board .zn{margin-top:14px;font:400 .82rem/1.6 var(--f-mono);color:#C9D3CC}
+.tk .steps2 h3{font:400 2.2rem/1 var(--f-display);text-transform:uppercase}
+.tk .steps2 ol{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.tk .steps2 li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;padding:14px 16px;background:#fff;border:3px solid #1A0E08;box-shadow:5px 5px 0 #1A0E08;transition:transform .15s}
+.tk .steps2 li:hover{transform:translate(-2px,-2px)}
+.tk .steps2 li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:400 2rem/1 var(--f-display);color:#FF4B1F}
+.tk .steps2 b{display:block;font-weight:800;font-size:1.05rem}.tk .steps2 span{display:block;margin-top:3px;color:#6B5446;font-size:.92rem}
+.tk .nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tk .nums span{padding:8px 12px;background:#1A0E08;color:#FFF6E9;font:400 .8rem/1 var(--f-mono)}
+.tk .nums b{color:#FFC53D;font-weight:700}
+.t-talabat-mini .brand{font-family:var(--f-body);font-weight:800}
+.t-talabat-mini .sechead h2{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase}
+.t-talabat-mini .eyebrow{color:#FF4B1F;font-weight:700}
+.t-talabat-mini .tab{border-radius:4px;border:2px solid #1A0E08;font-weight:700}
+.t-talabat-mini .tab[aria-selected=true]{background:#FF4B1F;color:#fff;border-color:#1A0E08}
+.t-talabat-mini section.band+section.band{border-top:4px solid #1A0E08}
+.t-talabat-mini .dm{border-top:4px solid #1A0E08}
+@media (max-width:980px){.tk .tkt{grid-template-columns:1fr}.tk .floor{grid-template-columns:1fr}.tk .rcpt{margin-left:0}}
+@media (max-width:560px){.tk h1{text-shadow:4px 4px 0 #1A0E08}.tk .tix .t{width:180px}}
+`;
+const st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
+const MENU={shawarma:85,kofta:95,fries:30,pepsi:25,molokhia:70,koshari:45};
+const ZONES={"Nasr City":20,"Heliopolis":25,"Maadi":35,"Zamalek":30};
+const ORD=[[["2× shawarma",170],["1× pepsi",25]],"Nasr City"],O2=[[["1× kofta",95],["1× fries",30]],"Maadi"],O3=[[["3× molokhia",210]],"Zamalek"],O4=[[["2× koshari",90],["2× pepsi",50]],"Heliopolis"],O5=[[["1× shawarma",85],["2× fries",60]],"Nasr City"];
+const POOL=[ORD,O2,O3,O4,O5]; const STS=[["new","NEW"],["cook","COOKING"],["road","OUT FOR DELIVERY"],["done","DELIVERED ✓"]];
+let seq=2041, timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function ticket(o,s){ const tot=o[0].reduce((a,x)=>a+x[1],0)+ZONES[o[1]]; return `<div class="t new" data-s="${s}"><div class="clip"></div><div class="paper"><b><span>#${seq++}</span><span>${tot} EGP</span></b>${o[0].map(x=>`<div>${x[0]}</div>`).join("")}<div class="z">→ ${o[1]}</div><span class="st ${STS[s][0]}">${STS[s][1]}</span></div></div>`; }
+function setSt(t,s){ t.dataset.s=s; const e=t.querySelector(".st"); e.className="st "+STS[s][0]; e.textContent=STS[s][1]; }
+function runRail(box){
+  let k=0; box.innerHTML=[3,2,1,0].map(s=>ticket(POOL[k++%POOL.length],s)).join("");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tick=()=>{ if(!document.body.contains(box)) return;
+    const ts=[...box.children];
+    const done=ts.find(t=>t.dataset.s==="3");
+    if(done){ done.classList.add("out"); setTimeout(()=>done.remove(),500); }
+    ts.forEach(t=>{ t.classList.remove("new"); const s=+t.dataset.s; if(s<3) setTimeout(()=>setSt(t,s+1),350); });
+    setTimeout(()=>box.insertAdjacentHTML("beforeend",ticket(POOL[k++%POOL.length],0)),600);
+    later(tick,2800); };
+  later(tick,2400);
+}
+async function runParse(h){
+  const say=h.querySelector(".say .txt"), lines=[...h.querySelectorAll(".rcpt .ln")], stamp=h.querySelector(".rcpt .stamp");
+  const full="2 shawarma and a pepsi to Nasr City"; const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const w=ms=>new Promise(r=>later(r,ms));
+  while(document.body.contains(say)){
+    lines.forEach(l=>l.classList.remove("on")); stamp.classList.remove("on");
+    if(reduce){ say.textContent=full; lines.forEach(l=>l.classList.add("on")); stamp.classList.add("on"); return; }
+    for(let i=0;i<=full.length;i++){ say.textContent=full.slice(0,i); await w(55); }
+    await w(500); for(const l of lines){ l.classList.add("on"); await w(320); }
+    await w(400); stamp.classList.add("on"); await w(3600);
+  }
+}
+function build(){
+  const h=document.querySelector(".phero"); if(!h||h.dataset.tk) return;
+  const p=P.find(x=>x.slug===MODE); const wfs=(typeof DATA!=="undefined"&&DATA?.projects?.[p.folder])||[];
+  const nodes=wfs.flatMap(w=>w.nodes.filter(n=>n.t!=="stickyNote"));
+  const trig=nodes.filter(n=>CAT(n.t)==="trigger"&&n.t!=="respondToWebhook").length;
+  h.dataset.tk="1"; h.classList.add("tk"); timers.forEach(clearTimeout); timers=[];
+  h.innerHTML=`<div class="omotif" hidden></div><div class="stripes" aria-hidden="true"></div>
+  <div class="wrap"><div class="tkt"><div>
+    <span class="tag">Food &amp; delivery · WhatsApp + Telegram</span>
+    <h1>Talabat<span>Mini</span></h1>
+    <p class="sub">Customers order in plain words. AI turns it into a real order from the menu, and the kitchen runs it with Telegram buttons. Every tap updates the customer.</p>
+    <div class="cta"><a class="main" href="#demo">Place an order →</a><a class="alt" href="#workflows">Kitchen workflows</a></div>
+  </div>
+  <div class="parse" aria-label="Example: a message becomes an order">
+    <div class="say"><small>Customer · WhatsApp</small><span class="txt">2 shawarma and a pepsi to Nasr City</span><span class="cur"></span></div>
+    <div class="ai"><i>✦</i>AI reads it against the menu</div>
+    <div class="rcpt"><h4>ORDER DRAFT</h4>
+      <div class="ln"><span>2× shawarma</span><span>170</span></div><div class="ln"><span>1× pepsi</span><span>25</span></div><div class="ln"><span>Delivery · Nasr City</span><span>20</span></div>
+      <hr><div class="ln tot"><span>TOTAL</span><span>215 EGP</span></div><span class="stamp">CONFIRMED</span></div>
+  </div></div>
+  <div class="railw"><h3>The kitchen rail · <em>live on Telegram</em></h3><div class="rail"></div><div class="tix" aria-hidden="true"></div></div></div>
+  <div class="floorbg"><div class="wrap"><div class="floor">
+    <div class="board"><h3>Today's menu</h3><ul>${Object.entries(MENU).map(([k,v])=>`<li><span>${k}</span><b>${v}</b></li>`).join("")}</ul>
+      <p class="zn">Delivery: ${Object.entries(ZONES).map(([z,v])=>`${z} ${v}`).join(" · ")} EGP</p></div>
+    <div class="steps2"><h3>From words to the door</h3><ol>${p.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>
+      <div class="nums"><span><b>${wfs.length||"—"}</b> workflows</span><span><b>${nodes.length||"—"}</b> nodes</span><span><b>${trig||"—"}</b> triggers</span><span><b>5 min</b> kitchen watch</span></div></div>
+  </div></div></div>`;
+  runRail(h.querySelector(".tix")); runParse(h);
+  const ws=document.getElementById("wfTabs"); if(ws) ws.closest("section").id="workflows";
+}
+new MutationObserver(build).observe(document.getElementById("app")||document.body,{childList:true,subtree:true}); build();
+})();
+</script>
+
+<!-- omna-layer:end -->
 </body>
 </html>
